@@ -12,6 +12,8 @@ The project currently targets **32-bit x86 (IA-32) architecture** and uses GRUB 
 
 ### Current Version: v0.3
 
+<badge color="success">v0.3 Completed</badge>
+
 | Feature | Status |
 |---|---|
 | GRUB Multiboot bootloader | Completed |
@@ -21,27 +23,27 @@ The project currently targets **32-bit x86 (IA-32) architecture** and uses GRUB 
 | Screen clearing and scrolling | Completed |
 | Hardware cursor management | Completed |
 | PS/2 keyboard input (polling) | Completed |
-| Command-line shell | In progress |
-| `help` command | Planned in v0.3 |
-| `clear` command | Planned in v0.3 |
-| `about` command | Planned in v0.3 |
-| `version` command | Planned in v0.3 |
-| `echo` command | Planned in v0.3 |
+| Command-line shell | Completed |
+| `help` command | Completed |
+| `clear` command | Completed |
+| `about` command | Completed |
+| `version` command | Completed |
+| `echo` command | Completed |
 
 ### Development Roadmap
 
-| Version | Planned features |
-|---|---|
-| v0.1 | Basic kernel and boot process |
-| v0.2 | Screen and keyboard drivers |
-| v0.3 | Command-line shell |
-| v0.4 | GDT, IDT, hardware interrupts, PIC and timer |
-| v0.5 | Memory management |
-| v0.6 | Multitasking and task scheduling |
-| v0.7 | Filesystem |
-| v0.8 | Architecture abstraction |
-| v0.9 | x86-64 support |
-| v1.0 | Further OS features and ARM64 exploration |
+| Version | Features | Status |
+|---|---|---|
+| v0.1 | Basic kernel and boot process | Completed |
+| v0.2 | Screen and keyboard drivers | Completed |
+| v0.3 | Command-line shell | Completed |
+| v0.4 | GDT, IDT, hardware interrupts, PIC and timer | Planned |
+| v0.5 | Memory management | Planned |
+| v0.6 | Multitasking and task scheduling | Planned |
+| v0.7 | Filesystem | Planned |
+| v0.8 | Architecture abstraction | Planned |
+| v0.9 | x86-64 support | Planned |
+| v1.0 | Further OS features and ARM64 exploration | Planned |
 
 ---
 
@@ -75,8 +77,6 @@ The project is developed and compiled using:
 **Note:** Compilation is performed inside Ubuntu, not directly through Windows Command Prompt or PowerShell.
 
 ### Required Software and Tools
-
-Install the following packages:
 
 | Package | Purpose |
 |---|---|
@@ -300,7 +300,7 @@ Use the following settings:
 | ISO Image | Select `gos.iso` |
 | Unattended Installation | Disabled |
 
-If VirtualBox requires an OS type/version, select an appropriate Other/Unknown option.
+If VirtualBox asks for an OS type/version, select an appropriate Other/Unknown option.
 
 ### Step 2: Configure Hardware
 
@@ -315,7 +315,7 @@ Recommended virtual machine settings:
 | Boot Order | Optical first |
 | EFI | Disabled |
 
-**Important:** The current gOS boot configuration uses GRUB's legacy BIOS-compatible `i386-pc` modules. Keep EFI disabled.
+**Important:** The current gOS boot configuration uses GRUB's legacy BIOS-compatible `i386-pc` bootloader. Keep EFI disabled.
 
 ### Step 3: Attach the ISO
 
@@ -367,17 +367,17 @@ gOS Shell
 
 ---
 
-## 8. Testing the Shell
+## 8. Available Shell Commands
 
-Once gOS boots successfully, try the following commands:
+gOS v0.3 includes a working command-line shell with five commands.
+
+### `help`
+
+Displays all available commands.
 
 ```text
 gOS> help
-```
 
-Expected:
-
-```text
 Available commands:
   help       - Display available commands
   clear      - Clear the screen
@@ -386,17 +386,76 @@ Available commands:
   echo       - Print a message
 ```
 
-Other commands:
+### `clear`
+
+Clears the screen and returns the prompt to the top.
+
+```text
+gOS> clear
+```
+
+### `about`
+
+Displays information about gOS.
+
+```text
+gOS> about
+
+gOS - A simple hobby operating system.
+
+A simple hobby operating system.
+Developed from scratch using C and Assembly.
+Currently running on 32-bit x86 architecture.
+```
+
+### `version`
+
+Displays the current OS version.
 
 ```text
 gOS> version
-gOS version 0.3
 
-gOS> about
-gOS - A simple hobby operating system.
+gOS version 0.3
+```
+
+### `echo`
+
+Prints the supplied message.
+
+```text
+gOS> echo Hello World
+
+Hello World
+```
+
+### Example Shell Session
+
+```text
+========================================
+             Welcome to gOS
+========================================
+
+gOS v0.3
+Kernel initialized successfully.
+Type 'help' to see available commands.
+
+gOS> help
+
+Available commands:
+  help       - Display available commands
+  clear      - Clear the screen
+  about      - About gOS
+  version    - Display OS version
+  echo       - Print a message
+
+gOS> version
+gOS version 0.3
 
 gOS> echo Hello World
 Hello World
+
+gOS> about
+gOS - A simple hobby operating system.
 
 gOS> clear
 ```
@@ -556,6 +615,7 @@ The long-term goal is to evolve gOS into a functional operating system with:
 ---
 
 **Project:** gOS – A Hobby Operating System  
+**Current Version:** v0.3  
 **Languages:** C and NASM Assembly  
 **Architecture:** 32-bit x86  
 **Bootloader:** GRUB (Multiboot 1)  
